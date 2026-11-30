@@ -27,7 +27,7 @@ local enabled_lsp_servers = {
 	"vscode-json-language-server",
 }
 
-local enabled = true
+local enabled = false
 
 function M.is_enabled()
 	return enabled
@@ -231,8 +231,8 @@ function M.setup()
 		},
 	})
 
-	-- enable the LSP servers
-	vim.lsp.enable(enabled_lsp_servers)
+	-- Keep LSP and its completion source off until toggled with <leader>uP.
+	vim.lsp.enable(enabled_lsp_servers, enabled)
 
 	vim.api.nvim_create_autocmd("LspAttach", {
 		callback = function(event)
@@ -260,6 +260,7 @@ function M.setup()
 		},
 		severity_sort = true,
 	})
+	vim.diagnostic.enable(false)
 
 	-- Ensure sign column is always shown
 	vim.opt.signcolumn = "yes"
